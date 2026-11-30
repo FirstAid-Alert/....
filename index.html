@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a3b">
+  <meta name="description" content="Aid-Alert: an ESP32-based school first-aid kit with an emergency quick-button, RFID access, and a location alert receiver.">
+  <title>Aid-Alert | ESP32 First Aid & Location Alert System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="poster">
+    <header class="poster-header" id="top">
+      <p class="institution">COLEGIO DE MONTALBAN <span>�</span> INSTITUTE OF COMPUTING STUDIES <span>�</span> BS COMPUTER ENGINEERING</p>
+      <div class="masthead">
+        <div class="title-block">
+          <h1>AID<span class="title-dash">-</span>ALERT</h1>
+          <p class="subtitle">ESP32-Based First Aid Kit with Emergency Quick-Button and Location Alert System</p>
+        </div>
+        <div class="tech-stack" aria-label="Core technologies"><span>ESP32</span><span>MFRC522<br>RFID</span><span>Wi-Fi<br>alert</span><span>16�2<br>LCD</span></div>
+        <div class="emblem" aria-label="Aid-Alert medical cross emblem"><span class="emblem-cross"></span><span class="emblem-person"></span><span class="emblem-ring"></span></div>
+      </div>
+      <div class="accent-rule"></div>
+      <p class="authors"><strong>BSCpE 3A ⋅ Group 3</strong> - Altivo, Z. ⋅ Cacatian, R. ⋅ Dionzon, J. L. ⋅ Gutierrez, J. R. ⋅ Jueves, A. M. ⋅ Madriaga, R. A. ⋅ San Juan, J. ⋅ Sease, J. R. ⋅ Silva, H.</p>
+    </header>
+
+    <section class="panel abstract-panel" aria-labelledby="abstract-title">
+      <h2 class="panel-label" id="abstract-title">ABSTRACT</h2>
+      <p>Aid-Alert is an ESP32 first-aid kit with two independent paths: an RFID-controlled cabinet for minor incidents, and a protected emergency button, held for three seconds, that sounds a local alarm and sends a preset room ID over school Wi-Fi to a receiver unit. In eight controlled test cases it met every expected outcome, and eight evaluators gave a usability mean of <strong class="cyan">4.40 (Strongly Agree)</strong>. Buzzer loudness rated lowest.</p>
+    </section>
+
+    <section class="overview-grid" aria-label="Background, problem statement, and objectives">
+      <article class="panel context-panel">
+        <h2 class="panel-label">BACKGROUND</h2><h3>CONTEXT</h3>
+        <ul class="compact-list">
+          <li><strong>Global:</strong> WHO (2024) reports about 4.4 million injury deaths a year; WHO (2021) notes that many school-health programmes are under-resourced.</li>
+          <li><strong>Philippines:</strong> CHED Memorandum Order No. 9, s. 2013 and the DepEd School DRRM Manual, Book 1 (preparedness).</li>
+          <li><strong>Local:</strong> Colegio de Montalban�Main Campus, Rodriguez, Rizal, the development and testing site. Aid-Alert was evaluated as a supplement to school procedures.</li>
+        </ul>
+      </article>
+      <article class="panel problem-panel">
+        <h2 class="panel-label">STATEMENT OF THE PROBLEM</h2><p><strong>Main problem:</strong> How can Aid-Alert be designed, developed, and evaluated as an ESP32-based first-aid kit with an emergency quick-button and location alert system to improve emergency communication and support safety in the school?</p>
+        <ol class="compact-list"><li>Integrating RFID access and the emergency button</li><li>Authorized access and unauthorized denial</li><li>Effect of the 3-second hold on accidental alerts</li><li>Speed and consistency of the alert</li><li>Alert success and room-ID accuracy</li><li>Usability as rated by evaluators</li></ol>
+      </article>
+      <article class="panel objectives-panel">
+        <h2 class="panel-label">OBJECTIVES</h2><h3>WHAT WE SET OUT TO DO</h3>
+        <ol class="compact-list"><li>Integrate the emergency button with the ESP32 to send alerts.</li><li>Assign a preset room ID to each kit and send it over Wi-Fi.</li><li>Apply a 3-second hold and an RFID lock to reduce accidental alerts and unauthorized access.</li><li>Measure alert response time and its consistency.</li><li>Determine the share of successful, failed and delayed alerts.</li><li>Assess usability with a structured evaluator questionnaire.</li></ol>
+      </article>
+    </section>
+
+    <section class="prototype-grid" aria-label="Aid-Alert prototype model and system features">
+      <article class="panel prototype-panel">
+        <h2 class="panel-label">FIG. 2 - THE AID-ALERT PROTOTYPE</h2>
+        <div class="model-stage">
+          <div class="model-corner corner-tl">INTERACTIVE FIRST-AID KIT</div><div class="model-corner corner-tr">01 / STUDENT KIT</div>
+          <div class="model-kit-note"><span class="device-index">KIT</span><p><strong>First-aid kit</strong><br>ESP32, quick-button, RFID cabinet access, local buzzer and LED.</p></div>
+          <model-viewer class="aid-model" src="meshy-model.glb" alt="Interactive 3D model of the Aid-Alert first-aid kit prototype" camera-controls auto-rotate auto-rotate-delay="3000" rotation-per-second="8deg" camera-orbit="0deg 75deg 2.8m" camera-target="auto auto auto" field-of-view="30deg" interaction-prompt="auto" shadow-intensity="1.15" exposure="1.05" touch-action="pan-y"></model-viewer>
+          <div class="model-loader" aria-live="polite"><span class="loader-label">LOADING 3D MODEL</span><span class="loader-track"><i></i></span><span class="loader-error">Could not load model. Try refreshing the page.</span></div>
+          <div class="model-controls">DRAG TO ROTATE <span>|</span> SCROLL TO ZOOM</div>
+        </div>
+        <p class="figure-caption"><strong>Interactive prototype view:</strong> rotate the model to inspect the kit enclosure and controls.</p>
+      </article>
+      <article class="panel features-panel">
+        <h2 class="panel-label">FEATURES</h2><h3>WHAT IT DOES</h3>
+        <ul class="feature-list"><li>Two independent paths: RFID access and emergency alert</li><li>3-second hold helps prevent accidental alerts</li><li>Preset room ID sent with every alert (kit location, not live tracking)</li><li>Local alarm (buzzer and LED) works without Wi-Fi</li><li>Distinct signals for access granted, denied and emergency</li><li>Receiver shows the room ID on its LCD and sounds a buzzer</li><li>Staff RFID card at the receiver accepts the alert; web dashboard shows pending, in progress, resolved</li><li>Battery level sensed through the ADC; Li-ion power with TP4056 charging and a 5 V boost converter</li><li>Cabinet with a hinged acrylic door</li></ul>
+        <div class="separate-devices"><div><span class="device-index">RX</span><p><strong>LCD receiver</strong><br>Office ESP32, 16x2 LCD, buzzer and staff RFID acknowledgement.</p></div></div>
+        <div class="receiver-model-stage">
+          <span class="receiver-model-label">02 / INTERACTIVE LCD RECEIVER</span>
+          <model-viewer class="receiver-model" loading="lazy" src="meshy-model-receiver.glb" alt="Interactive 3D model of the Aid-Alert LCD receiver" camera-controls auto-rotate auto-rotate-delay="3000" rotation-per-second="8deg" camera-orbit="0deg 75deg 2.8m" camera-target="auto auto auto" field-of-view="30deg" interaction-prompt="auto" shadow-intensity="1.1" exposure="1.05" touch-action="pan-y"></model-viewer>
+          <div class="model-loader" aria-live="polite"><span class="loader-label">LOADING RECEIVER MODEL</span><span class="loader-track"><i></i></span><span class="loader-error">Could not load model. Try refreshing the page.</span></div>
+          <span class="receiver-model-controls">DRAG TO ROTATE <b>|</b> SCROLL TO ZOOM</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="system-grid" aria-label="System design and components">
+      <article class="panel diagram-panel">
+        <h2 class="panel-label">SYSTEM DESIGN - FIG. 1 BLOCK DIAGRAM</h2>
+        <div class="diagram-scroll"><svg class="system-diagram" viewBox="0 0 1150 770" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Aid-Alert system block diagram</title><desc id="diagram-desc">Three kit inputs feed signal logic and a kit ESP32. The controller drives local lock and alarm outputs and sends wireless alerts through a Wi-Fi router to the office receiver, LCD, RFID reader and web dashboard. A charger, Li-ion battery and boost converter supply the kit.</desc>
+  <defs>
+    <marker id="arrow-cyan" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9Z" fill="#42d1ff"/></marker>
+    <marker id="arrow-gold" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#ffb72e"/></marker>
+  </defs>
+  <text class="layer-label" x="38" y="70">SENSOR AND INPUT LAYER</text>
+  <g class="node input"><rect x="38" y="85" width="192" height="64"/><text x="134" y="105" text-anchor="middle">Quick-button</text><text class="sub" x="134" y="123" text-anchor="middle">Held 3 seconds</text><text class="sub" x="134" y="140" text-anchor="middle">Mixed signals</text></g>
+  <g class="node input"><rect x="270" y="85" width="200" height="64"/><text x="370" y="105" text-anchor="middle">RFID reader (MFRC522)</text><text class="sub" x="370" y="123" text-anchor="middle">SPI</text><text class="sub" x="370" y="140" text-anchor="middle">RTES polling task</text></g>
+  <g class="node input"><rect x="510" y="85" width="170" height="64"/><text x="595" y="105" text-anchor="middle">Battery sensor</text><text class="sub" x="595" y="123" text-anchor="middle">Voltage via ADC</text><text class="sub" x="595" y="140" text-anchor="middle">Mixed signals</text></g>
+  <text class="layer-label" x="38" y="202">PROCESSING AND LOGIC LAYER</text>
+  <g class="node logic"><rect x="38" y="218" width="642" height="72"/><text x="359" y="242" text-anchor="middle">Signal interface &amp; logic</text><text class="sub" x="359" y="260" text-anchor="middle">Debounce, hold-time FSM, alarm gating</text><text class="sub" x="359" y="277" text-anchor="middle">HDL: hold FSM | logic circuit &amp; design: gating</text></g>
+  <g class="node logic"><rect x="38" y="318" width="642" height="70"/><text x="359" y="341" text-anchor="middle">ESP32 microcontroller (kit)</text><text class="sub" x="359" y="359" text-anchor="middle">Dual-core, RTOS tasks, kit room ID</text><text class="sub" x="359" y="376" text-anchor="middle">Real-time embedded systems: RTOS tasks</text></g>
+  <text class="layer-label" x="38" y="421">LOCAL ACTUATION AND FEEDBACK LAYER</text>
+  <g class="node output"><rect x="190" y="433" width="300" height="54"/><text x="340" y="456" text-anchor="middle">Driver circuit</text><text class="sub" x="340" y="474" text-anchor="middle">Relay module (5V)</text></g>
+  <g class="node output"><rect x="38" y="518" width="222" height="54"/><text x="149" y="542" text-anchor="middle">Solenoid door lock</text><text class="sub" x="149" y="560" text-anchor="middle">Kit door latch</text></g>
+  <g class="node output"><rect x="310" y="518" width="222" height="54"/><text x="421" y="550" text-anchor="middle">Buzzer / alarm / LED</text></g>
+  <text class="layer-label" x="38" y="614">POWER MANAGEMENT LAYER</text>
+  <g class="node power"><rect x="38" y="628" width="192" height="64"/><text x="134" y="653" text-anchor="middle">TP4056 charger</text><text class="sub" x="134" y="674" text-anchor="middle">USB charging</text></g>
+  <g class="node power"><rect x="280" y="628" width="170" height="64"/><text x="365" y="653" text-anchor="middle">Li-ion battery</text><text class="sub" x="365" y="674" text-anchor="middle">3.7V cell</text></g>
+  <g class="node power"><rect x="500" y="628" width="180" height="64"/><text x="590" y="653" text-anchor="middle">5V step-up</text><text class="sub" x="590" y="674" text-anchor="middle">Boost converter</text></g>
+  <path class="flow" d="M134 149V176H370V218"/><path class="flow" d="M370 149V218"/><path class="flow" d="M595 149V176H370V218"/>
+  <path class="flow" d="M359 290V318"/><path class="flow" d="M359 388V408H340V433"/>
+  <path class="flow" d="M340 487V500H149V518"/><path class="flow" d="M340 487V500H421V518"/>
+  <text class="layer-label" x="740" y="304">WIRELESS AND RECEIVER UNIT</text>
+  <g class="node input"><rect x="760" y="318" width="240" height="53"/><text x="880" y="340" text-anchor="middle">ESP32 Wi-Fi</text><text class="sub" x="880" y="359" text-anchor="middle">Alert + RFID</text></g>
+  <g class="node input"><rect x="760" y="407" width="150" height="55"/><text x="835" y="430" text-anchor="middle">Wi-Fi router</text><text class="sub" x="835" y="449" text-anchor="middle">School network</text></g>
+  <g class="node input"><rect x="935" y="392" width="175" height="85"/><text x="1022" y="414" text-anchor="middle">Web dashboard</text><text class="sub" x="1022" y="435" text-anchor="middle">Status:</text><text class="sub" x="1022" y="453" text-anchor="middle">pending, in progress,</text><text class="sub" x="1022" y="470" text-anchor="middle">resolved</text></g>
+  <g class="node logic"><rect x="760" y="518" width="200" height="70"/><text x="860" y="541" text-anchor="middle">Receiver ESP32</text><text class="sub" x="860" y="560" text-anchor="middle">Nurse / faculty office</text><text class="sub" x="860" y="578" text-anchor="middle">RTES task</text></g>
+  <g class="node input"><rect x="740" y="637" width="170" height="59"/><text x="825" y="660" text-anchor="middle">16x2 LCD + buzzer</text><text class="sub" x="825" y="680" text-anchor="middle">Alert + room ID</text></g>
+  <g class="node input"><rect x="935" y="622" width="175" height="83"/><text x="1022" y="645" text-anchor="middle">RFID reader (MFRC522)</text><text class="sub" x="1022" y="665" text-anchor="middle">+ green LED</text><text class="sub" x="1022" y="685" text-anchor="middle">staff card: accept</text></g>
+  <g class="node power"><rect x="740" y="716" width="370" height="40"/><text x="925" y="741" text-anchor="middle">USB 5V adapter: receiver power</text></g>
+  <path class="flow" d="M680 353H760"/><path class="flow" d="M880 371V407"/><path class="flow" d="M910 434H935"/>
+  <path class="flow" d="M835 462V518"/><path class="flow" d="M835 588V637"/><path class="flow flow-both" d="M860 588L1010 622"/>
+  <path class="return-flow" d="M1110 736H1115V553H960"/>
+  <path class="return-flow" d="M230 660H280"/><path class="return-flow" d="M450 660H500"/>
+  <path class="return-flow" d="M680 660H710V373H680"/><path class="return-flow" d="M710 460H490"/>
+  <text class="power-note" x="38" y="744">KIT POWER: USB CHARGING ? Li-ion ? 5V BOOST � RECEIVER: USB 5V ADAPTER</text>
+</svg></div>
+      </article>
+      <article class="panel components-panel">
+        <h2 class="panel-label">COMPONENTS</h2>
+        <ul class="component-list"><li><strong>ESP32 (kit):</strong> dual-core, RTOS, room ID</li><li><strong>Quick-button:</strong> held 3 seconds</li><li><strong>MFRC522 RFID:</strong> door access</li><li><strong>Relay + solenoid lock:</strong> cabinet latch</li><li><strong>Buzzer, alarm, LED:</strong> local feedback</li><li><strong>Battery sensor:</strong> voltage via ADC</li><li><strong>Power:</strong> Li-ion 3.7 V, TP4056, 5 V boost</li><li><strong>School Wi-Fi router:</strong> alert path</li><li><strong>ESP32 (receiver):</strong> nurse or faculty office</li><li><strong>16x2 LCD + buzzer:</strong> alert and room ID</li><li><strong>RFID + green LED:</strong> staff card accepted</li><li><strong>Web dashboard:</strong> pending, in progress, resolved</li></ul>
+      </article>
+    </section>
+
+    <section class="method-grid" aria-label="Method and scope">
+      <article class="panel method-panel"><h2 class="panel-label">METHOD</h2><div class="phase-list"><span>Requirements</span><span>Plan</span><span>Design</span><span>Develop</span><span>Release</span><span>Track &amp; Monitor</span><small>Agile, 6 phases</small></div><p>Quantitative-developmental study. <strong>8 controlled test cases (TC1�TC8)</strong>, simulated scenarios, no actual injuries. <strong>8 evaluators</strong> (7 ROTC, 1 faculty) rated a <strong>12-item questionnaire</strong>, 5 to 1.</p></article>
+      <article class="panel scope-panel"><h2 class="panel-label">SCOPE AND LIMITATIONS</h2><p><strong>Scope:</strong> one wall-mounted kit and one desktop receiver at Colegio de Montalban�Main Campus, tested in simulated scenarios.</p><p><strong>Limits:</strong> one prototype; no campus-wide or multi-building tests; manual activation only, with no automatic accident detection, triage, diagnosis or link to 911, PNP or BFP.</p></article>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-title">
+      <h2 class="panel-label" id="results-title">RESULTS</h2>
+      <div class="stat-grid"><article class="stat-card cyan-stat"><strong>100%</strong><span>authorized access</span></article><article class="stat-card cyan-stat"><strong>100%</strong><span>unauthorized denial</span></article><article class="stat-card cyan-stat"><strong>100%</strong><span>short presses rejected</span></article><article class="stat-card cyan-stat"><strong>30/30</strong><span>alerts OK, room ID 100%</span></article><article class="stat-card coral-stat"><strong>4.40</strong><span>usability, Strongly Agree</span></article><article class="stat-card gold-stat"><strong>0.42 s</strong><span>mean receiver alert time<br>(0.28�0.65 s)</span></article></div>
+      <p class="chart-note">Each access and hold test: 10 of 10 trials. Local alarm: mean 0.01 s (max 0.02 s). Usability weighted mean (1�5):</p>
+      <div class="bar-chart" role="img" aria-label="Usability ratings: RFID access 4.46, emergency button 4.42, local feedback 4.21, receiver alert 4.50 out of 5"><div class="bar-row"><span>RFID access</span><div class="bar-track"><i style="--bar:89.2%"></i></div><strong>4.46</strong></div><div class="bar-row"><span>Emergency button</span><div class="bar-track"><i style="--bar:88.4%"></i></div><strong>4.42</strong></div><div class="bar-row"><span>Local feedback</span><div class="bar-track gold-fill"><i style="--bar:84.2%"></i></div><strong>4.21</strong></div><div class="bar-row"><span>Receiver alert</span><div class="bar-track"><i style="--bar:90%"></i></div><strong>4.50</strong></div></div>
+    </section>
+
+    <section class="panel test-panel"><h2 class="panel-label">TEST CASES � ALL MET EXPECTED OUTCOME</h2><div class="test-chips"><span>TC1 authorized card</span><span>TC2 unauthorized card</span><span>TC3 short press</span><span>TC4 valid hold, normal Wi-Fi</span><span>TC5 network loss</span><span>TC6 power loss</span><span>TC7 alert without card</span><span>TC8 path independence</span></div></section>
+
+    <section class="conclusion-grid" aria-label="Discussion, conclusion, and recommendations">
+      <article class="panel"><h2 class="panel-label">DISCUSSION</h2><ul class="compact-list"><li>RFID never triggered the alarm; the button worked without a card.</li><li>The 3-second hold rejected every shorter press.</li><li>Local alarm still sounded when network and power were interrupted.</li><li>Lowest rating: buzzer loudness (3.50).</li></ul></article>
+      <article class="panel"><h2 class="panel-label">CONCLUSION</h2><p>Every test case met its expected outcome, and evaluators rated Aid-Alert Strongly Agree overall. Results come from one prototype, simulated scenarios and 8 evaluators. They do not show better medical outcomes or faster response; Aid-Alert supplements school emergency procedures.</p></article>
+      <article class="panel"><h2 class="panel-label">RECOMMENDATIONS</h2><ol class="compact-list"><li>Use a louder local and receiver buzzer.</li><li>Test with more evaluators, including the school nurse.</li><li>Repeat over longer periods and more kits.</li><li>Study actual response times separately.</li></ol></article>
+    </section>
+
+    <footer class="footer-grid">
+      <section class="panel significance-panel"><h2 class="panel-label">SIGNIFICANCE</h2><p><strong>Students:</strong> a quick way to ask for help. <strong>Staff:</strong> an extra alert channel with location. <strong>Researchers:</strong> a reference for ESP32 emergency systems.</p></section>
+      <section class="panel references-panel"><h2 class="panel-label">SELECTED BIBLIOGRAPHY</h2><div class="references"><p>World Health Organization. (2024, June 19). <em>Injuries and violence.</em></p><p>Commission on Higher Education. (2013). Enhanced policies and guidelines on student affairs and services (CMO No. 9, s. 2013).</p><p>Department of Education. (n.d.). <em>School disaster risk reduction and management manual, Book 1.</em></p><p>Pimentel, J. L. (2010). A note on the usage of Likert scaling for research data analysis.</p><p>Sullivan, G. M., &amp; Artino, A. R., Jr. (2013). Analyzing and interpreting data from Likert-type scales.</p><p>Buttazzo, G. C. (2011). <em>Hard real-time computing systems: predictable scheduling algorithms and applications.</em></p><p>Montgomery, D. C., &amp; Runger, G. C. (2018). <em>Applied statistics and probability for engineers.</em></p><p>Sokolova, M., &amp; Lapalme, G. (2009). A systematic analysis of performance measures for classification tasks.</p></div><small>Full references: [QR code to the paper]</small></section>
+    </footer>
+    <div class="poster-end"><span>AID-ALERT � ESP32 SCHOOL SAFETY PROTOTYPE</span><a href="#top">BACK TO TOP ?</a></div>
+  </main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
